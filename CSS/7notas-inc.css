@@ -197,13 +197,14 @@ a {
 @media (max-width: 520px) {
     .header-inner {
         flex-direction: column;
-        padding: 12px 0;
+        padding-top: 14px;
+        padding-bottom: 14px;
     }
 
     .main-nav {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 14px;
+        gap: 16px;
     }
 
     .btn-wip-volver {
