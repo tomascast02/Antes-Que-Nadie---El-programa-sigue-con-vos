@@ -727,7 +727,37 @@ ul {
         padding: 18px;
         gap: 20px;
     }
-    .container header-inner{
-        padding: 10px;
+    .container .header-inner {
+        flex-direction: column;
+        padding: 14px 0 18px;
+    }
+
+    .games-grid.has-expanded .game-card.is-expanded {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .games-grid.has-expanded .game-card.is-expanded .game-body {
+        min-width: 0;
+        padding: 22px 18px 24px;
+    }
+
+    .games-grid.has-expanded .game-card.is-expanded .game-header-row {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .games-grid.has-expanded .game-card.is-expanded h3 {
+        font-size: 1.45rem;
+        overflow-wrap: anywhere;
+    }
+
+    .games-grid.has-expanded .game-card.is-expanded .btn-close-game {
+        flex-shrink: 0;
+    }
+
+    .games-grid.has-expanded .game-card.is-expanded .game-detail {
+        max-width: 100%;
+        overflow-wrap: break-word;
     }
 }
