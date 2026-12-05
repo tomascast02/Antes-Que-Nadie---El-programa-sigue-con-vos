@@ -706,19 +706,16 @@ ul {
         padding-top: 14px;
         padding-bottom: 14px;
     }
-
     .main-nav {
         flex-wrap: wrap;
         justify-content: center;
         gap: 16px;
     }
-
     .games-grid,
     .videos-grid,
     .footer-grid {
         grid-template-columns: 1fr;
     }
-
     .ondemand-header {
         flex-direction: column;
         align-items: flex-start;
@@ -726,17 +723,17 @@ ul {
     .container {
         padding: 0 16px;
     }
-
     .live-banner {
         padding: 18px;
         gap: 20px;
     }
-
     .hero {
         padding: 40px 0 48px;
     }
-
     .aqn-logo-placeholder {
         max-width: 260px;
+    }
+    .container header-inner{
+        padding: 10px 0px;
     }
 }
