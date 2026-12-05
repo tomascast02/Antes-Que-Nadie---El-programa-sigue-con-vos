@@ -730,10 +730,7 @@ ul {
     .hero {
         padding: 40px 0 48px;
     }
-    .aqn-logo-placeholder {
-        max-width: 260px;
-    }
     .container header-inner{
-        padding: 10px 0px;
+        padding: 10px;
     }
 }
