@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: 'martin-garabal', name: 'MARTIN GARABAL', age: 38, image: '../Imagenes/Famosos/martin-garabal.jpg' },
         { id: 'angela-torres', name: 'ANGELA TORRES', age: 28, image: '../Imagenes/Famosos/angela-torres.jpg' },
         { id: 'marcos-giles', name: 'MARCOS GILES', age: 30, image: '../Imagenes/Famosos/marcos-giles.jpg' },
-        { id: 'pollo-alvarez', name: 'POLLO ALVAREZ', age: 43, image: '../Imagenes/Famosos/pollo-alvarez.jpg' },
+        { id: 'pollo-alvarez', name: 'POLLO ALVAREZ', age: 43, image: '../Imagenes/Famosos/el-pollo.jpg' },
         { id: 'fede-popgold', name: 'FEDE POPGOLD', age: 34, image: '../Imagenes/Famosos/fede-popgold.jpg' },
         { id: 'anita-esposito', name: 'ANITA ESPOSITO', age: 40, image: '../Imagenes/Famosos/anita-esposito.jpg' },
         { id: 'cami-mayan', name: 'CAMI MAYAN', age: 27, image: '../Imagenes/Famosos/cami-mayan.jpg' },
