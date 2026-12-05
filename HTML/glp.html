@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gambeteame la Pregunta · Antes Que Nadie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/CSS/glp.css" />
+    <link rel="icon" href="/Imagenes/aqn-favicon.png" type="image/png">
+</head>
+<body>
+    <!-- HEADER PRINCIPAL -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-title">ANTES QUE NADIE</span>
+                <span class="brand-sub">EL PROGRAMA DE LUZU TV</span>
+            </a>
+            <nav class="main-nav" aria-label="Navegación principal">
+                <a href="index.html#juegos" class="nav-link">Juegos</a>
+                <a href="index.html#en-vivo" class="nav-link">En Vivo &amp; On Demand</a>
+                <a href="https://www.youtube.com/@luzutv" target="_blank" rel="noopener noreferrer" class="btn-header-luzu">
+                Ir a Luzu TV ↗
+                </a>
+            </nav>
+        </div>
+    </header>
+    <main class="game-page">
+        <div class="container">
+            <!-- VISTA 1: INTRO -->
+            <section id="viewIntro" class="arena-panel is-active" aria-label="Introducción a Gambeteame la Pregunta">
+                <div class="top-actions">
+                    <a href="index.html" class="btn-volver">← Volver</a>
+                </div>
+                <div class="intro-box">
+                    <h1>BIENVENIDOS A<br />GAAAMBETEAME LA PREGUNTA</h1>
+                    <div class="intro-copy">
+                        <p>
+                            BIENVENIDO A LA CASA DE LA EVASIÓN. AQUÍ APRENDERÁS QUE LA MEJOR RESPUESTA... ES LA QUE NO DAS.
+                        </p>
+                        <p>
+                            TU MISIÓN ES SIMPLE: RESPONDE LAS PREGUNTAS PERO OJO QUE NO TE VAYAN A ENGAÑAR.
+                        </p>
+                        <p>
+                            TE DIVERTÍS, TE REÍS Y DE PASO APRENDES UN POCO DE LA CULTURA GENERAL.
+                        </p>
+                        <p class="intro-cta-line">
+                            VENÍ Y GAAAAAAMBETEAME LA PREGUNTA!
+                        </p>
+                    </div>
+                    <p class="player-select-label">SELECCIONE LA CANTIDAD DE JUGADORES PARA ESTA PARTIDA</p>
+                    <div class="player-count-grid" role="group" aria-label="Cantidad de jugadores">
+                        <button type="button" class="player-count-btn" data-players="1">1</button>
+                        <button type="button" class="player-count-btn" data-players="2">2</button>
+                        <button type="button" class="player-count-btn" data-players="3">3</button>
+                        <button type="button" class="player-count-btn" data-players="4">4</button>
+                    </div>
+                </div>
+            </section>
+            <!-- VISTA 2: PANTALLA DE PREGUNTA -->
+            <section id="viewQuestion" class="arena-panel" aria-label="Turno de pregunta">
+                <div class="top-actions">
+                    <a href="index.html" class="btn-volver">← Volver</a>
+                    <h2 class="arena-title">GAMBETEAME LA PREGUNTA</h2>
+                    <span class="spacer-balance" aria-hidden="true"></span>
+                </div>
+                <div class="question-stage">
+                    <div class="hud-top-row">
+                        <div id="hudPlayerBadge" class="hud-pill hud-player">JUGADOR 1</div>
+                        <div class="timer-circle-wrap" aria-label="Tiempo restante de 25 segundos">
+                            <svg class="timer-svg" viewBox="0 0 120 120">
+                                <circle class="timer-track" cx="60" cy="60" r="52"></circle>
+                                <circle id="timerRing" class="timer-progress" cx="60" cy="60" r="52"></circle>
+                            </svg>
+                            <div class="timer-center-text">
+                                <span class="timer-label">PREGUNTA</span>
+                                <strong id="timerQuestionNum" class="timer-q-num">1</strong>
+                                <span id="timerSecondsText" class="timer-sec-sub">25s</span>
+                            </div>
+                        </div>
+                        <div id="hudPointsBadge" class="hud-pill hud-points">PUNTOS: 0</div>
+                    </div>
+                    <div class="question-card">
+                        <p id="questionText" class="question-prompt"></p>
+                        <div id="timeoutBanner" class="timeout-banner" hidden>
+                            ¡SE TERMINÓ EL TIEMPO! (-50 PUNTOS)
+                        </div>
+                        <div class="options-grid">
+                            <div class="option-slot">
+                                <span id="feedbackOpt0" class="option-feedback" aria-live="polite"></span>
+                                <button type="button" id="btnOption0" class="option-btn" data-option-index="0"></button>
+                            </div>
+                            <div class="option-slot">
+                                <span id="feedbackOpt1" class="option-feedback" aria-live="polite"></span>
+                                <button type="button" id="btnOption1" class="option-btn" data-option-index="1"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- VISTA 3: RESULTADOS -->
+            <section id="viewResults" class="arena-panel" aria-label="Resultados finales">
+                <div class="top-actions">
+                    <a href="index.html" class="btn-volver">← Volver</a>
+                    <h2 class="arena-title">GAMBETEAME LA PREGUNTA</h2>
+                    <span class="spacer-balance" aria-hidden="true"></span>
+                </div>
+                <div class="results-stage">
+                    <h3 class="results-subtitle">RESULTADOS</h3>
+                    <div id="resultsChart" class="results-chart" role="list" aria-label="Puntuación por jugador"></div>
+                    <button type="button" id="btnPlayAgain" class="btn-restart">EMPEZAR DE NUEVO</button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="/JAVASCRIPT/glp.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antes Que... · Antes Que Nadie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/CSS/antesque.css" />
+    <link rel="icon" href="/Imagenes/aqn-favicon.png" type="image/png">
+</head>
+<body>
+    <!-- HEADER PRINCIPAL -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-title">ANTES QUE NADIE</span>
+                <span class="brand-sub">EL UNIVERSO DE LUZU TV</span>
+            </a>
+            <nav class="main-nav" aria-label="Navegación principal">
+                <a href="index.html#juegos" class="nav-link">Juegos</a>
+                <a href="index.html#en-vivo" class="nav-link">En Vivo &amp; On Demand</a>
+                <a href="https://www.youtube.com/@luzutv" target="_blank" rel="noopener noreferrer" class="btn-header-luzu">
+                    Ir a Luzu TV ↗
+                </a>
+            </nav>
+        </div>
+    </header>
+    <main class="game-page">
+        <div class="container">
+            <!-- VISTA 1: INTRO -->
+            <section id="viewIntro" class="arena-panel is-active" aria-label="Introducción a Antes Que...">
+                <div class="top-actions">
+                    <a href="index.html" class="btn-volver">← Volver</a>
+                </div>
+                <div class="intro-box">
+                    <h1>BIENVENIDOS A<br />ANTES QUE...</h1>
+                    <p class="intro-copy">
+                        TODO ARRANCA CON UN <em>"ANTES DE..."</em> O <em>"ANTES QUE..."</em> ENGAÑOSO QUE TE DESPISTA.<br />
+                        NO TE DEJES LLEVAR POR EL VUELO: PRESTÁ ATENCIÓN A LA PREGUNTA REAL, ELEGÍ BIEN ANTES DE QUE SE TERMINE EL TIEMPO Y SUMÁ PUNTOS EN TU TURNO.
+                    </p>
+                    <p class="player-select-label">SELECCIONE LA CANTIDAD DE JUGADORES PARA ESTA PARTIDA</p>
+                    <div class="player-count-grid" role="group" aria-label="Cantidad de jugadores">
+                        <button type="button" class="player-count-btn" data-players="1">1</button>
+                        <button type="button" class="player-count-btn" data-players="2">2</button>
+                        <button type="button" class="player-count-btn" data-players="3">3</button>
+                        <button type="button" class="player-count-btn" data-players="4">4</button>
+                    </div>
+                </div>
+            </section>
+            <!-- VISTA 2: PARTIDA / PREGUNTA -->
+            <section id="viewPlay" class="arena-panel" aria-label="Partida en curso">
+                <div class="top-actions">
+                    <a href="index.html" class="btn-volver">← Volver</a>
+                    <h2 class="arena-title">ANTES QUE...</h2>
+                    <span class="spacer-balance" aria-hidden="true"></span>
+                </div>
+                <div class="board-wrapper">
+                    <div class="hud-row">
+                        <div class="hud-tab hud-left">
+                            <span id="currentPlayerLabel">JUGADOR 1</span>
+                        </div>
+                        <div class="timer-badge" aria-live="polite">
+                            <svg class="timer-ring" viewBox="0 0 120 120" aria-hidden="true">
+                                <circle class="timer-track" cx="60" cy="60" r="54" />
+                                <circle id="timerProgress" class="timer-progress" cx="60" cy="60" r="54" />
+                            </svg>
+                                <div class="timer-inner">
+                                    <span class="timer-word">PREGUNTA</span>
+                                    <span id="questionNumberLabel" class="timer-num">1</span>
+                                </div>
+                        </div>
+                        <div class="hud-tab hud-right">
+                            <span id="currentScoreLabel">PUNTOS: 0</span>
+                        </div>
+                    </div>
+                    <div class="question-board">
+                        <p id="questionText" class="question-text">
+                        ANTES DE DESPEGAR HAY QUE PONER EL CELULAR EN MODO AVIÓN, CUÁLES DE LOS SIGUIENTES PERIODISTAS ES PILOTO DE AVIÓN?
+                        </p>
+                        <div class="options-grid">
+                            <div class="option-slot">
+                                <span id="feedbackLeft" class="option-feedback" aria-live="polite"></span>
+                                <button type="button" id="optionBtn0" class="option-btn">RODOLFO BARILI</button>
+                            </div>
+                            <div class="option-slot">
+                                <span id="feedbackRight" class="option-feedback" aria-live="polite"></span>
+                                <button type="button" id="optionBtn1" class="option-btn">ANTONIO LAJE</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- VISTA 3: RESULTADOS -->
+            <section id="viewResults" class="arena-panel" aria-label="Resultados finales">
+                <div class="top-actions">
+                    <a href="index.html" class="btn-volver">← Volver</a>
+                    <h2 class="arena-title">ANTES QUE...</h2>
+                    <span class="spacer-balance" aria-hidden="true"></span>
+                </div>
+                <h3 class="results-subtitle">RESULTADOS</h3>
+                <div id="resultsChart" class="results-chart"></div>
+                <div class="results-actions">
+                    <button type="button" id="btnRestart" class="btn-restart">EMPEZAR DE NUEVO</button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="/JAVASCRIPT/antesque.js"></script>
+</body>
+</html>

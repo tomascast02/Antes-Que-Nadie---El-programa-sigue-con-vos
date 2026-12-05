@@ -1,0 +1,691 @@
+:root {
+    --magenta-primary: #AA2788;
+    --yellow-hero: #FFE180;
+    --cream-bg: #FCF6E1;
+    --white: #FFFFFF;
+    --black: #000000;
+
+    --arena-olive-top: #8A8E1B;
+    --arena-green-bottom: #3E8E2A;
+    --arena-border: #8CD638;
+
+    --celeb-card-bg: #1F262B;
+    --celeb-gold: #F2B718;
+
+    --box-green-top: #63B32E;
+    --box-green-bottom: #2E7D2B;
+    --input-dark-green: #274A23;
+
+    --loss-red-top: #B83227;
+    --loss-red-bottom: #7A1C15;
+
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+    --container-max: 1160px;
+    --transition: 0.2s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--yellow-hero);
+    color: var(--white);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* HEADER */
+.site-header {
+    background-color: var(--magenta-primary);
+    color: var(--white);
+}
+
+.header-inner {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: 0.02em;
+}
+
+.brand-sub {
+    font-size: 0.62rem;
+    font-weight: 600;
+    opacity: 0.85;
+    letter-spacing: 0.06em;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.btn-header-luzu {
+    background-color: var(--black);
+    color: var(--white);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+}
+
+/* ARENA DEL JUEGO */
+.game-page {
+    padding: 34px 0 64px;
+}
+
+.arena-panel {
+    display: none;
+    background-color: var(--arena-green-bottom);
+    background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(180deg, var(--arena-olive-top) 0%, var(--arena-green-bottom) 100%);
+    background-size: 92px 66px, 92px 66px, 100% 100%;
+    border: 5px solid var(--arena-border);
+    border-radius: var(--radius-lg);
+    padding: 26px 36px 40px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+}
+
+.arena-panel.is-active {
+    display: block;
+}
+
+.top-actions {
+    display: grid;
+    grid-template-columns: 120px 1fr 120px;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.btn-volver {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--white);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    transition: transform var(--transition), background-color var(--transition);
+}
+
+.btn-volver:hover {
+    transform: translateY(-1px);
+    background-color: var(--cream-bg);
+}
+
+.arena-title {
+    text-align: center;
+    font-size: clamp(1.35rem, 2.8vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+/* INTRO */
+.intro-box {
+    max-width: 820px;
+    margin: 14px auto 0;
+    text-align: center;
+}
+
+.intro-box h1 {
+    font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 22px;
+    }
+
+.intro-copy {
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+}
+
+.intro-copy strong {
+    font-weight: 700;
+    color: var(--yellow-hero);
+}
+
+.player-select-label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 22px;
+}
+
+.player-count-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(84px, 126px));
+    justify-content: center;
+    gap: 28px;
+}
+
+.player-count-btn {
+    aspect-ratio: 1 / 1;
+    background-color: var(--box-green-top);
+    color: var(--white);
+    border: 3px solid var(--celeb-gold);
+    border-radius: var(--radius-md);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    transition: transform var(--transition), filter var(--transition);
+}
+
+.player-count-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-3px);
+}
+
+/* ESCENARIO CENTRAL */
+.stage-center {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.stage-subtitle {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 24px;
+}
+
+/* TARJETAS DE FAMOSOS */
+.celebs-grid-4 {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(140px, 200px));
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.drawn-cards-row {
+    width: 100%;
+    min-height: 250px;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(110px, 148px));
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.empty-hand-msg {
+    grid-column: 1 / -1;
+    font-size: 0.86rem;
+    font-weight: 600;
+    opacity: 0.92;
+    padding: 24px 16px;
+}
+
+.celeb-card {
+    position: relative;
+    aspect-ratio: 3 / 4.1;
+    width: 100%;
+    background-color: var(--celeb-card-bg);
+    border: 3px solid var(--celeb-gold);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+    animation: cardPop 0.24s ease-out;
+}
+
+@keyframes cardPop {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.celeb-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.celeb-card-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.88) 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px 8px;
+}
+
+.celeb-card-name {
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--white);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.drawn-cards-row .celeb-card-name {
+    font-size: 0.74rem;
+}
+
+/* TURNOS */
+.turn-header {
+    margin-bottom: 16px;
+}
+
+.turn-player-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+}
+
+.turn-helper-line {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.turn-card-count {
+    font-size: 0.82rem;
+    font-weight: 600;
+    opacity: 0.88;
+    margin-left: 6px;
+}
+
+.turn-feedback-msg {
+    min-height: 24px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--yellow-hero);
+    margin-bottom: 16px;
+}
+
+.turn-actions-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 280px));
+    justify-content: center;
+    gap: 36px;
+    width: 100%;
+}
+
+.btn-action-white {
+    background-color: var(--white);
+    color: var(--black);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
+    transition: transform var(--transition), background-color var(--transition), opacity var(--transition);
+}
+
+.btn-action-white:hover:not(:disabled) {
+    background-color: var(--cream-bg);
+    transform: translateY(-2px);
+}
+
+.btn-action-white:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-we-move {
+    min-width: 280px;
+    background-color: var(--white);
+    color: var(--black);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
+    transition: transform var(--transition), background-color var(--transition);
+}
+
+.btn-we-move:hover {
+    background-color: var(--cream-bg);
+    transform: translateY(-2px);
+}
+
+/* PANTALLA DE INGRESAR BANCA Y EDAD CALCULADA */
+.inputs-heading-group {
+    margin-bottom: 24px;
+}
+
+.inputs-title {
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.35;
+}
+
+.player-inputs-grid {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 24px;
+}
+
+.player-input-box {
+    width: 195px;
+    background: linear-gradient(180deg, var(--box-green-top) 0%, var(--box-green-bottom) 100%);
+    border: 3px solid var(--celeb-gold);
+    border-radius: var(--radius-md);
+    padding: 20px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+.player-input-box-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+.field-label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.num-field {
+    width: 100%;
+    height: 44px;
+    background-color: var(--input-dark-green);
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.num-field:last-child {
+    margin-bottom: 0;
+}
+
+.num-field:focus {
+    outline: none;
+    border-color: var(--yellow-hero);
+}
+
+.inputs-error-msg {
+    background-color: rgba(184, 50, 39, 0.88);
+    border: 2px solid var(--yellow-hero);
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+/* RESULTADOS FINALES */
+.results-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    align-items: start;
+    max-width: 920px;
+    margin: 12px auto 0;
+}
+
+.results-left-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.results-objective-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 18px;
+}
+
+.results-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 118px);
+    gap: 14px;
+    justify-content: center;
+}
+
+.results-mini-grid .celeb-card-name {
+    font-size: 0.7rem;
+}
+
+.results-right-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.results-outcome-heading {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.results-no-winner-note {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--yellow-hero);
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.results-players-stack {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.summary-card {
+    width: 100%;
+    max-width: 270px;
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    text-align: center;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+}
+
+.summary-card.is-winner {
+    background: linear-gradient(180deg, var(--box-green-top) 0%, var(--box-green-bottom) 100%);
+    border: 3px solid var(--celeb-gold);
+}
+
+.summary-card.is-loser {
+    background: linear-gradient(180deg, var(--loss-red-top) 0%, var(--loss-red-bottom) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+.summary-card.is-closest-bust {
+    background: linear-gradient(180deg, #B97714 0%, #7C4B08 100%);
+    border: 3px solid var(--yellow-hero);
+}
+
+.summary-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    color: var(--yellow-hero);
+}
+
+.summary-player-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.summary-metric-label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    opacity: 0.92;
+}
+
+.summary-metric-val {
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 8px;
+}
+
+.summary-metric-val:last-child {
+    margin-bottom: 0;
+}
+
+.results-footer-action {
+    margin-top: 32px;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .drawn-cards-row {
+        grid-template-columns: repeat(3, minmax(110px, 150px));
+    }
+
+    .results-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+    }
+
+    @media (max-width: 720px) {
+    .top-actions {
+        grid-template-columns: auto 1fr;
+    }
+
+    .spacer-balance {
+        display: none;
+    }
+
+    .arena-title {
+        text-align: right;
+    }
+
+    .celebs-grid-4 {
+        grid-template-columns: repeat(2, minmax(120px, 175px));
+        gap: 14px;
+    }
+
+    .player-count-grid {
+        grid-template-columns: repeat(2, minmax(90px, 130px));
+        gap: 18px;
+    }
+
+    .turn-actions-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+    }
+
+    @media (max-width: 520px) {
+    .header-inner {
+        flex-direction: column;
+        padding: 12px 0;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .arena-panel {
+        padding: 18px 14px 28px;
+    }
+
+    .drawn-cards-row {
+        grid-template-columns: repeat(2, minmax(110px, 145px));
+    }
+
+    .btn-we-move {
+        min-width: 100%;
+    }
+}

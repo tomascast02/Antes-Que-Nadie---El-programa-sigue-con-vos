@@ -1,0 +1,557 @@
+:root {
+    --magenta-primary: #AA2788;
+    --yellow-hero: #FFE180;
+    --cream-bg: #FCF6E1;
+    --white: #FFFFFF;
+    --black: #000000;
+    /* Paleta Antes Que... (azules) */
+    --arena-blue-top: #1D64BA;
+    --arena-blue-bottom: #113C7A;
+    --arena-border: #2C8CF0;
+    --board-dark: #0A2E5E;
+    --option-blue: #2C7BE5;
+    --option-blue-hover: #3B8BF5;
+    --bar-blue: #2F80ED;
+    /* Estados */
+    --state-correct: #1ED760;
+    --state-wrong: #FF4D2E;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+    --container-max: 1160px;
+    --transition: 0.2s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--yellow-hero);
+    color: var(--white);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* HEADER */
+.site-header {
+    background-color: var(--magenta-primary);
+    color: var(--white);
+}
+
+.header-inner {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: 0.02em;
+}
+
+.brand-sub {
+    font-size: 0.62rem;
+    font-weight: 600;
+    opacity: 0.85;
+    letter-spacing: 0.06em;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.btn-header-luzu {
+    background-color: var(--black);
+    color: var(--white);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+}
+
+/* CONTENEDOR PRINCIPAL DEL JUEGO */
+.game-page {
+    padding: 36px 0 64px;
+}
+
+.arena-panel {
+    display: none;
+    background-color: var(--arena-blue-bottom);
+    background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(180deg, var(--arena-blue-top) 0%, var(--arena-blue-bottom) 100%);
+    background-size: 92px 66px, 92px 66px, 100% 100%;
+    border: 5px solid var(--arena-border);
+    border-radius: var(--radius-lg);
+    padding: 28px 36px 44px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+}
+
+.arena-panel.is-active {
+    display: block;
+}
+
+.top-actions {
+    display: grid;
+    grid-template-columns: 120px 1fr 120px;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.btn-volver {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--white);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    transition: transform var(--transition), background-color var(--transition);
+}
+
+.btn-volver:hover {
+    transform: translateY(-1px);
+    background-color: var(--cream-bg);
+}
+
+.arena-title {
+    text-align: center;
+    font-size: clamp(1.4rem, 2.8vw, 2.05rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+/* VISTA INTRO */
+.intro-box {
+    max-width: 780px;
+    margin: 18px auto 0;
+    text-align: center;
+}
+
+.intro-box h1 {
+    font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.intro-copy {
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.65;
+    letter-spacing: 0.02em;
+    margin-bottom: 30px;
+}
+
+.intro-copy em {
+    font-style: italic;
+    font-weight: 700;
+}
+
+.player-select-label {
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 24px;
+}
+
+.player-count-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(86px, 132px));
+    justify-content: center;
+    gap: 30px;
+}
+
+.player-count-btn {
+    aspect-ratio: 1 / 1;
+    background-color: var(--board-dark);
+    color: var(--white);
+    border: 3px solid var(--arena-border);
+    border-radius: var(--radius-md);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform var(--transition), background-color var(--transition);
+}
+
+.player-count-btn:hover {
+    background-color: var(--option-blue);
+    transform: translateY(-3px);
+}
+
+/* VISTA PARTIDA */
+.board-wrapper {
+    max-width: 840px;
+    margin: 14px auto 0;
+}
+
+.hud-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 180px;
+    align-items: end;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.hud-tab {
+    background-color: var(--board-dark);
+    border: 3px solid var(--arena-border);
+    border-bottom: none;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    padding: 10px 14px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.hud-left {
+    margin-left: 24px;
+}
+
+.hud-right {
+    margin-right: 24px;
+}
+
+/* TEMPORIZADOR CIRCULAR */
+.timer-badge {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    margin: 0 auto -36px;
+    border-radius: 50%;
+    background-color: var(--board-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timer-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-track {
+    fill: none;
+    stroke: rgba(44, 140, 240, 0.25);
+    stroke-width: 6;
+}
+
+.timer-progress {
+    fill: none;
+    stroke: var(--state-correct);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 339.292;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.25s linear, stroke 0.25s ease;
+}
+
+.timer-progress.is-warning {
+    stroke: var(--state-wrong);
+}
+
+.timer-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.timer-word {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.timer-num {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+/* TABLERO DE PREGUNTA */
+.question-board {
+    min-height: 330px;
+    background-color: var(--board-dark);
+    border: 3px solid var(--arena-border);
+    border-radius: var(--radius-md);
+    padding: 64px 40px 38px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.question-text {
+    max-width: 650px;
+    margin: auto auto 28px;
+    font-size: clamp(1rem, 1.8vw, 1.24rem);
+    font-weight: 700;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(210px, 280px));
+    justify-content: center;
+    gap: 36px;
+}
+
+.option-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.option-feedback {
+    min-height: 26px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.option-feedback.is-correct {
+    color: var(--state-correct);
+}
+
+.option-feedback.is-wrong {
+    color: var(--state-wrong);
+}
+
+.option-btn {
+    width: 100%;
+    min-height: 54px;
+    background-color: var(--option-blue);
+    color: var(--white);
+    border: 3px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 12px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+.option-btn:hover:not(:disabled) {
+    background-color: var(--option-blue-hover);
+    transform: translateY(-2px);
+}
+
+.option-btn:disabled {
+    cursor: default;
+}
+
+.option-btn.is-correct {
+    border-color: var(--state-correct);
+    box-shadow: 0 0 0 1px var(--state-correct);
+}
+
+.option-btn.is-wrong {
+    border-color: var(--state-wrong);
+    box-shadow: 0 0 0 1px var(--state-wrong);
+}
+
+/* VISTA RESULTADOS */
+.results-subtitle {
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 28px;
+}
+
+.results-chart {
+    max-width: 760px;
+    margin: 0 auto 38px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 36px;
+    min-height: 250px;
+    padding: 12px 16px 0;
+}
+
+.bar-column {
+    flex: 1;
+    max-width: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bar-score {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 10px;
+}
+
+.bar-column.is-leader .bar-score {
+    color: var(--white);
+}
+
+.bar-fill {
+    width: 100%;
+    height: 22px;
+    background-color: var(--bar-blue);
+    border-radius: 8px;
+    transition: height 0.55s ease;
+}
+
+.bar-player {
+    margin-top: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.results-actions {
+    text-align: center;
+}
+
+.btn-restart {
+    min-width: 280px;
+    background-color: var(--white);
+    color: var(--black);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform var(--transition), background-color var(--transition);
+}
+
+.btn-restart:hover {
+    background-color: var(--cream-bg);
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 720px) {
+    .top-actions {
+        grid-template-columns: auto 1fr;
+    }
+
+    .spacer-balance {
+        display: none;
+    }
+
+    .arena-title {
+        text-align: right;
+    }
+
+    .hud-row {
+        grid-template-columns: 1fr auto 1fr;
+    }
+
+    .hud-left {
+        margin-left: 8px;
+    }
+
+    .hud-right {
+        margin-right: 8px;
+    }
+
+    .question-board {
+        min-height: 290px;
+        padding: 58px 20px 28px;
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .player-count-grid {
+        grid-template-columns: repeat(2, minmax(90px, 130px));
+        gap: 18px;
+    }
+
+    .results-chart {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 520px) {
+    .header-inner {
+        flex-direction: column;
+        padding: 12px 0;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .arena-panel {
+        padding: 20px 16px 32px;
+    }
+
+    .timer-badge {
+        width: 96px;
+        height: 96px;
+    }
+
+    .hud-tab {
+        font-size: 0.74rem;
+        padding: 8px 8px;
+    }
+}

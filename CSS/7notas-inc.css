@@ -1,0 +1,212 @@
+:root {
+    --magenta-primary: #AA2788;
+    --yellow-hero: #FFE180;
+    --cream-bg: #FCF6E1;
+    --white: #FFFFFF;
+    --black: #000000;
+    /* Paleta 7 Notas Musicales */
+    --wip-crimson-top: #A32E33;
+    --wip-mauve-mid: #7E4B63;
+    --wip-steel-bottom: #486C88;
+    --wip-border: #C45852;
+    --radius-sm: 10px;
+    --radius-lg: 20px;
+    --radius-pill: 999px;
+    --container-max: 1160px;
+    --transition: 0.2s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--yellow-hero);
+    color: var(--white);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* HEADER */
+.site-header {
+    background-color: var(--magenta-primary);
+    color: var(--white);
+}
+
+.header-inner {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: 0.02em;
+}
+
+.brand-sub {
+    font-size: 0.62rem;
+    font-weight: 600;
+    opacity: 0.85;
+    letter-spacing: 0.06em;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.btn-header-luzu {
+    background-color: var(--black);
+    color: var(--white);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+}
+
+/* ARENA PRINCIPAL */
+.game-page {
+    padding: 34px 0 64px;
+}
+
+.wip-panel {
+    background-color: var(--wip-steel-bottom);
+    background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(
+        180deg,
+        var(--wip-crimson-top) 0%,
+        var(--wip-mauve-mid) 46%,
+        var(--wip-steel-bottom) 100%
+        );
+    background-size: 92px 66px, 92px 66px, 100% 100%;
+    border: 4px solid var(--wip-border);
+    border-radius: var(--radius-lg);
+    min-height: 540px;
+    padding: 56px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+}
+
+.wip-stage {
+    max-width: 780px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* LOGO PNG AJUSTADO AL TAMAÑO DEL DISEÑO */
+.wip-logo-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 34px;
+}
+
+.wip-logo-img {
+    width: clamp(230px, 30vw, 340px);
+    max-width: 100%;
+    height: auto;
+    max-height: 195px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28));
+}
+
+.wip-message {
+    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 34px;
+}
+
+.btn-wip-volver {
+    min-width: 210px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--white);
+    color: var(--black);
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
+    transition: transform var(--transition), background-color var(--transition);
+}
+
+.btn-wip-volver:hover {
+    background-color: var(--cream-bg);
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 720px) {
+    .wip-panel {
+        min-height: 460px;
+        padding: 40px 20px;
+    }
+
+    .wip-logo-img {
+        width: clamp(200px, 58vw, 280px);
+        max-height: 160px;
+    }
+}
+
+@media (max-width: 520px) {
+    .header-inner {
+        flex-direction: column;
+        padding: 12px 0;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .btn-wip-volver {
+        width: 100%;
+    }
+}

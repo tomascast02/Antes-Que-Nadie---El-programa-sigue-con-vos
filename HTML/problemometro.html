@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Problemómetro · Antes Que Nadie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/CSS/problemometro.css" />
+    <link rel="icon" href="/Imagenes/aqn-favicon.png" type="image/png">
+</head>
+<body>
+    <!-- HEADER PRINCIPAL -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-title">ANTES QUE NADIE</span>
+                <span class="brand-sub">EL UNIVERSO DE LUZU TV</span>
+            </a>
+            <nav class="main-nav" aria-label="Navegación principal">
+                <a href="index.html#juegos" class="nav-link">Juegos</a>
+                <a href="index.html#en-vivo" class="nav-link">En Vivo &amp; On Demand</a>
+                <a href="https://www.youtube.com/@luzutv" target="_blank" rel="noopener noreferrer" class="btn-header-luzu">
+                Ir a Luzu TV ↗
+                </a>
+            </nav>
+        </div>
+    </header>
+    <main class="problemometro-page">
+        <div class="container">
+            <!-- VISTA 1: INTRO -->
+            <section id="viewIntro" class="panel panel-intro is-active" aria-label="Introducción al Problemómetro">
+                <div class="panel-top-bar">
+                    <a href="index.html" class="btn-volver">← Volver</a>
+                </div>
+                <div class="intro-content">
+                <h1>BIENVENIDOS AL<br />PROBLEMÓMETRO</h1>
+                <div class="intro-rules">
+                    <p>
+                        ACÁ TODOS TENEMOS PROBLEMAS, PERO NO TODOS PESAN LO MISMO. VAS A IR RECIBIENDO <strong>7 HISTORIAS</strong> Y VAS A TENER QUE UBICARLAS SEGÚN EL NIVEL DEL PROBLEMA QUE PRESENTAN, DESDE EL DRAMÓN MÁXIMO (<span class="highlight-fire">“REZÁ MALENA”</span>) HASTA LO MÁS COTIDIANO O EXAGERADO (<span class="highlight-pink">“WHITE PEOPLE PROBLEM”</span>).
+                    </p>
+                    <p class="rule-gold">
+                        LA REGLA DE ORO: DECISIÓN TOMADA, DECISIÓN QUE QUEDA.<br />
+                        UNA VEZ QUE UBICÁS UNA HISTORIA EN UN NIVEL, NO PODÉS MOVERLA.
+                    </p>
+                    <p>TENÉS DOS MODOS PARA ELEGIR:</p>
+                    <p>
+                        <strong>AI FRIENDLY:</strong> SE PRESENTAN 7 HISTORIAS LISTAS PARA MEDIR Y UBICAR EN LA ESCALA.<br />
+                        <strong>ARMÁ EL TUYO:</strong> ESCRIBÍS EL TÍTULO DE TUS PROPIAS HISTORIAS Y LAS VAS ACOMODANDO EN LOS NIVELES DEL PROBLEMÓMETRO.
+                    </p>
+                    <p>
+                        LUEGO DE UBICAR LA HISTORIA DALE AL BOTÓN “WE MOVE” PARA CONTINUAR CON LA SIGUIENTE.<br />
+                        <strong>ARGENTINOS... CUAL ES TU PROBLEMA?</strong>
+                    </p>
+                </div>
+                <div class="intro-actions">
+                    <button type="button" id="btnStartGenerate" class="btn-mode">GENERAR</button>
+                    <button type="button" id="btnStartCustom" class="btn-mode">ARMAR</button>
+                </div>
+            </div>
+        </section>
+        <!-- VISTA 2: MODO GENERAR (AI FRIENDLY / 7 HISTORIAS FIJAS) -->
+        <section id="viewGenerate" class="panel panel-game" aria-label="Modo Generar Problemómetro">
+            <div class="panel-top-bar">
+                <a href="index.html" class="btn-volver">← Volver</a>
+                <span class="round-indicator" id="aiRoundIndicator">HISTORIA 1 DE 7</span>
+            </div>
+            <h2 class="board-title">PROBLEMÓMETRO</h2>
+            <div class="ai-layout">
+                <aside class="story-card" aria-live="polite">
+                    <h3 id="aiStoryTitle">“TÍTULO DE LA HISTORIA”</h3>
+                    <div id="aiStoryBody" class="story-body-scroll"></div>
+                    <p id="aiStatusHint" class="status-hint">Hacé clic en el lado oscuro del nivel que elijas para medir este problema.</p>
+                    <button type="button" id="btnWeMoveAi" class="btn-we-move" disabled>WE MOVE!</button>
+                </aside>
+                <div id="aiLevelsList" class="levels-column" role="list" aria-label="Niveles del Problemómetro"></div>
+            </div>
+        </section>
+        <!-- VISTA 3: MODO ARMAR -->
+        <section id="viewCustom" class="panel panel-game" aria-label="Modo Armar Problemómetro">
+            <div class="panel-top-bar">
+                <a href="index.html" class="btn-volver">← Volver</a>
+                <span class="round-indicator" id="customRoundIndicator">HISTORIA 1 DE 7</span>
+            </div>
+            <h2 class="board-title">PROBLEMÓMETRO</h2>
+            <p class="custom-helper" id="customHelperText">
+                Escribí el título de tu historia en el recuadro oscuro del nivel donde quieras ubicarla y presioná “WE MOVE!”.
+            </p>
+            <div class="custom-layout">
+                <div id="customLevelsList" class="levels-column levels-column-wide" role="list" aria-label="Completar niveles del Problemómetro"></div>
+                <button type="button" id="btnWeMoveCustom" class="btn-we-move btn-we-move-centered" disabled>WE MOVE!</button>
+            </div>
+            </section>
+            <!-- VISTA 4: TERMINADO -->
+            <section id="viewFinished" class="panel panel-finished" aria-label="Problemómetro Terminado">
+                <div class="panel-top-bar">
+                    <a href="index.html" class="btn-volver">← Volver</a>
+                </div>
+                <h2 class="board-title">YA ESTA LISTO TU PROBLEMÓMETRO!</h2>
+                <div id="finishedLevelsList" class="levels-column levels-column-wide" role="list" aria-label="Resultado final del Problemómetro"></div>
+                <button type="button" id="btnRestart" class="btn-we-move btn-we-move-centered">EMPEZAR DE NUEVO</button>
+            </section>
+        </div>
+    </main>
+    <script src="/JAVASCRIPT/problemometro.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juzgómetro · Antes Que Nadie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/CSS/juzgometro.css" />
+    <link rel="icon" href="/Imagenes/aqn-favicon.png" type="image/png">
+</head>
+<body>
+    <!-- HEADER PRINCIPAL -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-title">ANTES QUE NADIE</span>
+                <span class="brand-sub">EL UNIVERSO DE LUZU TV</span>
+            </a>
+            <nav class="main-nav" aria-label="Navegación principal">
+                <a href="index.html#juegos" class="nav-link">Juegos</a>
+                <a href="index.html#en-vivo" class="nav-link">En Vivo &amp; On Demand</a>
+                <a href="https://www.youtube.com/@luzutv" target="_blank" rel="noopener noreferrer" class="btn-header-luzu">
+                Ir a Luzu TV ↗
+                </a>
+            </nav>
+        </div>
+    </header>
+    <main class="juzgometro-page">
+        <div class="container">
+            <!-- VISTA 1: INTRO -->
+            <section id="viewIntro" class="panel panel-intro is-active" aria-label="Introducción al Juzgómetro">
+                <div class="panel-top-bar">
+                    <a href="index.html" class="btn-volver">← Volver</a>
+                </div>
+                <div class="intro-content">
+                    <h1>BIENVENIDOS AL<br />JUZGÓMETRO</h1>
+                    <div class="intro-rules">
+                        <p>
+                        ACÁ NADIE ZAFA FÁCIL. VAS A RECIBIR HISTORIAS Y VAS A TENER QUE DICTAR SENTENCIA UBICÁNDOLAS EN UNA ESCALA DE <strong>7 NIVELES</strong>, DEL EXTREMO MÁS PICANTE (<span class="highlight-fire">"ARDERÁS EN EL INFIERNO"</span>) AL MÁS PERDONABLE (<span class="highlight-pink">"QUIEN ESTÉ LIBRE DE PECADO..."</span>).
+                        </p>
+                        <p class="rule-gold">
+                        LA REGLA DE ORO: DECISIÓN TOMADA, DECISIÓN QUE QUEDA.<br />
+                        UNA VEZ QUE UBICÁS UNA HISTORIA EN UN NIVEL, NO PODÉS MOVERLA.
+                        </p>
+                        <p>TENÉS DOS MODOS PARA ELEGIR:</p>
+                        <p>
+                        <strong>IA FRIENDLY:</strong> SE GENERAN 7 HISTORIAS LISTAS PARA JUZGAR Y UBICAR EN LA ESCALA.<br />
+                        <strong>ARMÁ EL TUYO:</strong> CONTÁS TUS PROPIAS HISTORIAS, ESCRIBÍS EL TÍTULO DE CADA UNA Y LAS VAS ACOMODANDO EN LOS NIVELES DEL JUZGÓMETRO.
+                        </p>
+                        <p>
+                        LUEGO DE JUZGAR LA HISTORIA DALE AL BOTÓN “WE MOVE” PARA CONTINUAR CON LA SIGUIENTE.<br />
+                        <strong>ARGENTINOS... A JUZGAR!</strong>
+                        </p>
+                    </div>
+                    <div class="intro-actions">
+                        <button type="button" id="btnStartGenerate" class="btn-mode">GENERAR</button>
+                        <button type="button" id="btnStartCustom" class="btn-mode">ARMAR</button>
+                    </div>
+                </div>
+            </section>
+            <!-- VISTA 2: MODO GENERAR (IA / 7 HISTORIAS FIJAS) -->
+            <section id="viewGenerate" class="panel panel-game" aria-label="Modo Generar Juzgómetro">
+                <div class="panel-top-bar">
+                    <a href="index.html" class="btn-volver">← Volver</a>
+                    <span class="round-indicator" id="aiRoundIndicator">HISTORIA 1 DE 7</span>
+                </div>
+                <h2 class="board-title">JUZGÓMETRO</h2>
+                <div class="ai-layout">
+                    <aside class="story-card" aria-live="polite">
+                        <h3 id="aiStoryTitle">“TÍTULO DE LA HISTORIA”</h3>
+                        <div id="aiStoryBody" class="story-body-scroll"></div>
+                        <p id="aiStatusHint" class="status-hint">Hacé clic en el lado oscuro del nivel que elijas para juzgar esta historia.</p>
+                        <button type="button" id="btnAiNext" class="btn-we-move" disabled>WE MOVE!</button>
+                    </aside>
+                    <div id="aiLevelsList" class="levels-column" role="list" aria-label="Niveles del Juzgómetro"></div>
+                </div>
+            </section>
+            <!-- VISTA 3: MODO ARMAR -->
+            <section id="viewCustom" class="panel panel-game" aria-label="Modo Armar Juzgómetro">
+                <div class="panel-top-bar">
+                    <a href="index.html" class="btn-volver">← Volver</a>
+                    <span class="round-indicator" id="customRoundIndicator">TÍTULO 1 DE 7</span>
+                </div>
+                <h2 class="board-title">JUZGÓMETRO</h2>
+                <p class="custom-helper" id="customHelperText">
+                Escribí el título de tu historia en el recuadro oscuro del nivel donde quieras ubicarla y presioná “WE MOVE!”.
+                </p>
+                <div class="custom-layout">
+                    <div id="customLevelsList" class="levels-column levels-column-wide" role="list" aria-label="Completar niveles del Juzgómetro"></div>
+                    <button type="button" id="btnCustomNext" class="btn-we-move btn-we-move-centered" disabled>WE MOVE!</button>
+                </div>
+            </section>
+            <!-- VISTA 4: TERMINADO -->
+            <section id="viewFinished" class="panel panel-finished" aria-label="Juzgómetro Terminado">
+                <div class="panel-top-bar">
+                    <a href="index.html" class="btn-volver">← Volver</a>
+                </div>
+                <h2 class="board-title">YA ESTA LISTO TU JUZGÓMETRO!</h2>
+                <div id="finishedLevelsList" class="levels-column levels-column-wide" role="list" aria-label="Resultado final del Juzgómetro"></div>
+                <button type="button" id="btnRestart" class="btn-we-move btn-we-move-centered">EMPEZAR DE NUEVO</button>
+            </section>
+        </div>
+    </main>
+    <script src="/JAVASCRIPT/juzgometro.js"></script>
+</body>
+</html>
