@@ -703,13 +703,13 @@ ul {
 @media (max-width: 640px) {
     .header-inner {
         flex-direction: column;
-        padding-top: 14px;
-        padding-bottom: 14px;
+        padding: 12px 0 14px;
+        gap: 10px;
     }
     .main-nav {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 16px;
+        gap: 14px;
     }
     .games-grid,
     .videos-grid,
@@ -727,11 +727,6 @@ ul {
         padding: 18px;
         gap: 20px;
     }
-    .container .header-inner {
-        flex-direction: column;
-        padding: 14px 0 18px;
-    }
-
     .games-grid.has-expanded .game-card.is-expanded {
         grid-template-columns: 1fr;
         min-height: auto;
@@ -759,5 +754,9 @@ ul {
     .games-grid.has-expanded .game-card.is-expanded .game-detail {
         max-width: 100%;
         overflow-wrap: break-word;
+    }
+    .btn-dark-pill {
+        padding: 9px 16px;
+        font-size: 0.82rem;
     }
 }
