@@ -497,6 +497,9 @@ a {
     .story-card {
         min-height: auto;
     }
+    .level-input {
+        font-size: 16px;
+    }
 }
 
 @media (max-width: 680px) {
@@ -529,5 +532,8 @@ a {
     .level-input,
     .level-result-box {
         min-height: 48px;
+    }
+    .level-input {
+        font-size: 16px;
     }
 }
