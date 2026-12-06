@@ -49,21 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
         correctIndex: 0
         },
         {
-        prompt: '¿CUÁL ES EL METAL LÍQUIDO A TEMPERATURA AMBIENTE?',
-        options: ['MERCURIO', 'COBRE'],
-        correctIndex: 0
-        },
-        {
-        prompt: '¿QUÉ DEPORTE SE JUEGA EN WIMBLEDON?',
-        options: ['TENIS', 'GOLF'],
-        correctIndex: 0
-        },
-        {
-        prompt: '¿CUÁL ES LA CAPITAL DE CANADÁ?',
-        options: ['TORONTO', 'OTTAWA'],
-        correctIndex: 1
-        },
-        {
         prompt: 'GLADIS LA BOMBA TUCUMANA ES UNA DE LAS ARTISTA DE LA CUMBIA MÁS FAMOSAS DE NUESTRO PAÍS. QUIÉN FUE EL PRESIDENTE DE ESTADOS UNIDOS QUE TOMÓ LA DECISIÓN DE AUTORIZAR EL LANZAMIENTO DE LAS BOMBAS ATÓMICAS SOBRE HIROSHIMA Y NAGASAKI DURANTE LA SEGUNDA GUERRA MUNDIAL?',
         options: ['HARRY TRUMAN', 'JOHN FITZGERALD KENNEDY'],
         correctIndex: 0
@@ -179,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
         correctIndex: 0
         },
         {
-        prompt: '¿CUÁL DE ESTOS ES UN LENGUAJE DE ESTILOS PARA PÁGINAS WEB?',
+        prompt: 'EN CÓRDOBA ESTÁ RIO CUATRO, RIO SEGUNDO Y RIO TERCERO. ¿EN ABRIL DEL 2026 QUE BANDA ESTUVO PRIMERA EN EL TOP 50 DE ARGENTINA?',
         options: ['LA T Y LA M', 'BTS'],
         correctIndex: 1
         },
